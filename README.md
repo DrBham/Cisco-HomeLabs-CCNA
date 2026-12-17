@@ -15,8 +15,6 @@
 
 The Cisco Certified Network Associate (CCNA) is an entry-level certification that proves you can build, run and fix a small to medium business network. This repository is my study log for it. For every topic on the official exam outline there is a page of theory with sources, and for the hands-on topics there is a lab that I build in Cisco Packet Tracer (a free network simulator) and explain step by step. The progress tables below show where I am. The final entry will be the exam result.
 
-Before this I finished two MikroTik home-lab projects, [MTCNA](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA) and [MTCRE](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE). The CCNA adds the Cisco IOS command line, switching in depth, and the new v2.0 topics on AI and automation.
-
 > [!NOTE]
 > Every topic page starts as **baseline theory**: a summary built from official sources (Cisco documentation, RFCs, IEEE). As I study each topic I rewrite the page in my own words, and its status changes to **My notes**. Labs are added as I complete them.
 
