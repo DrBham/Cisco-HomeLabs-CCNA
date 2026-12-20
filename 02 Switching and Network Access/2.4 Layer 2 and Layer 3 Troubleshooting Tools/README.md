@@ -43,7 +43,7 @@ When something does not work, a network engineer collects facts before changing 
 | `?` | Unknown packet type |
 | `&` | Packet lifetime exceeded |
 
-The first ping to a new destination often shows `.!!!!`: the first packet is lost while the router resolves the next hop's MAC address with ARP [1].
+The first ping to a new destination often shows `.!!!!`: the first packet is lost while the router resolves the next hop's MAC address with ARP [4].
 
 ### Extended ping
 
@@ -116,6 +116,7 @@ Planned in Packet Tracer: a broken two-VLAN network with one fault per layer, so
 
 ## 🔗 Sources
 
-1. Cisco, *Understand the Ping and Traceroute Commands* (Document 12778), sections "Ping Command", "Ping Characters" and "The Traceroute Command": <https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-121-mainline/12778-ping-traceroute.html>
+1. Cisco, *Understand the Ping and Traceroute Commands* (Document 12778), sections "Ping Command" (with the table of output characters) and "Traceroute Command": <https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-121-mainline/12778-ping-traceroute.html>
 2. Cisco, *Understand the Extended Ping and Extended Traceroute Commands* (Document 13730), sections "Extended Ping Command", "Ping Command Field Descriptions" and "Extended Traceroute Command": <https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13730-ext-ping-trace.html>
 3. Cisco, *Network Management Configuration Guide, IOS XE Bengaluru 17.4.x (Catalyst 9300)*, chapter "Configuring Packet Capture", sections "Information About Packet Capture" and "How to Configure Packet Capture": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-4/configuration_guide/nmgmt/b_174_nmgmt_9300_cg/configuring_packet_capture.html>
+4. Cisco, *Troubleshooting Incomplete Adjacencies with CEF* (Document 17812), section "No ARP Entry" (what happens to the first ping packet): <https://www.cisco.com/c/en/us/support/docs/ip/express-forwarding-cef/17812-cef-incomp.html>

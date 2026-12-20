@@ -103,6 +103,6 @@ Planned: back up and restore a router configuration with SCP and SFTP from a Lin
 
 ## 🔗 Sources
 
-1. Cisco, *Security and VPN Configuration Guide, IOS XE 17.x*, chapter "Secure Copy", sections "Prerequisites for Secure Copy", "Information About Secure Copy" and "How to Configure Secure Copy": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-usr-ssh-sec-copy-0.html>
+1. Cisco, *Security and VPN Configuration Guide, IOS XE 17.x*, chapter "Secure Copy", sections "Prerequisites for Secure Copy", "How SCP Works", "How to Configure SCP" and "Troubleshooting SCP": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-usr-ssh-sec-copy-0.html>
 2. Cisco, *Security Configuration Guide, IOS XE 17.14.x (Catalyst 9400)*, chapter "Configuring SSH File Transfer Protocol", sections "Prerequisites for SSH File Transfer Protocol", "Restrictions" and "Configuring SFTP": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-14/configuration_guide/sec/b_1714_sec_9400_cg/configuring_sftp.html>
 3. IETF, RFC 4253 *The Secure Shell (SSH) Transport Layer Protocol*, section 4 "Connection Setup" (TCP port 22): <https://datatracker.ietf.org/doc/html/rfc4253#section-4>

@@ -30,7 +30,7 @@ The exam names four components: data classification, output format, persona and 
 
 Organisations label data by sensitivity, for example **public, internal, confidential, restricted**. Before putting device output into a prompt, check:
 
-- **Which AI system**: an internal, approved model, or a public service whose provider may store or process prompts elsewhere [4].
+- **Which AI system**: an internal, approved model, or a public service? Check where the provider stores the data and whether prompts are used to train its models; Cisco publishes these answers for its own AI Assistant [4].
 - **What the data contains**: passwords and secrets (`enable secret`, SNMP communities, pre-shared keys, TACACS+/RADIUS keys), certificates, public IP plans, customer or personal data.
 - **Policy**: many companies have an acceptable-use policy for generative AI and assess AI tools before confidential data is allowed in them [5].
 

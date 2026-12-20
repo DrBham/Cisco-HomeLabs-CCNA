@@ -17,12 +17,12 @@ Most network problems start at the bottom: a bad cable, a cable that is too long
 
 | Item | What to know |
 |---|---|
-| Cable | Unshielded twisted pair (UTP). 100BASE-TX and 1000BASE-T need Category 5 or higher; 10BASE-T works on Category 3 or higher [1] |
-| Maximum length | 100 m (328 ft) for a copper Ethernet run [1] |
-| Connector | RJ-45, 8 pins. 10/100 Mb/s Ethernet uses pins 1, 2, 3, 6; 1000BASE-T uses all four pairs [1] |
-| Straight-through | Same pin order on both ends. Used between unlike devices: switch to PC, switch to router [1] |
-| Crossover | Transmit pins on one end go to receive pins on the other. Used between like devices: switch to switch [1] |
-| Auto-MDIX | The port detects the cable type and swaps transmit and receive itself, so either cable works. On by default on Catalyst 9300; turn off with `no mdix auto` [2] |
+| Cable | Unshielded twisted pair (UTP). 100BASE-TX and 1000BASE-T need Category 5 or higher; 10BASE-T works on Category 3 or higher [1][5] |
+| Maximum length | 100 m (328 ft) for a copper Ethernet run [1][5] |
+| Connector | RJ-45, 8 pins. 10/100 Mb/s Ethernet uses pins 1, 2, 3, 6 [9]; 1000BASE-T uses all four pairs [1] |
+| Straight-through | Same pin order on both ends. Used between unlike devices: switch to PC, switch to router [9] |
+| Crossover | Transmit pins on one end go to receive pins on the other. Used between like devices: switch to switch [9] |
+| Auto-MDIX | The port detects the cable type and swaps transmit and receive itself, so either cable works. On by default on Catalyst 9300; turn off with `no mdix auto` [10] |
 
 ### Fiber cabling
 
@@ -35,7 +35,7 @@ Most network problems start at the bottom: a bad cable, a cable that is too long
 
 A fiber port takes a pluggable **transceiver** (SFP for 1 Gb/s, SFP+ for 10 Gb/s) that turns electrical signals into light. Both ends must use the same fiber type and a matching optic. LX/LH optics can run over multimode fiber, but 62.5 µm multimode needs a mode-conditioning patch cord [3].
 
-**Signal levels.** Optics that support Digital Optical Monitoring report transmit and receive light power in dBm (decibel-milliwatts). `show interfaces <id> transceiver detail` prints the current value and the alarm and warning thresholds for that optic. A receive power below the low-warning value points to a dirty connector, a bent or too-long fiber, or a failing optic [4].
+**Signal levels.** Optics that support Digital Optical Monitoring report transmit and receive light power in dBm (decibel-milliwatts). `show interfaces <id> transceiver detail` prints the current value and the alarm and warning thresholds for that optic. A receive power below the low-warning value usually means a problem with the transceiver or device at the far end, or with the cable between them. A bad transmit power points to the local transceiver [4].
 
 ### Speed and duplex
 
@@ -88,7 +88,7 @@ A CRC count that climbs while collisions stay near zero points to the cable or e
 | `show interfaces <id> transceiver detail` | Optic light levels and thresholds [4] |
 | `show controllers ethernet-controller <id> phy` | Auto-MDIX operational state [2] |
 | `clear counters <id>` | Reset counters, then watch whether errors still grow |
-| `speed`, `duplex`, `mdix auto` | Interface commands to set speed, duplex, Auto-MDIX [2] |
+| `speed`, `duplex`, `mdix auto` | Interface commands to set speed, duplex, Auto-MDIX [2][10] |
 
 ## 🧪 Lab
 
@@ -109,11 +109,13 @@ Planned in Packet Tracer: wrong cable types, a forced duplex mismatch, and readi
 
 ## 🔗 Sources
 
-1. Cisco, *Catalyst 9300 Series Switches Hardware Installation Guide*, chapter "Connector and Cable Specifications", sections "Network Ports" and "Cable and Adapter Specifications": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig/connector-cable-specs.html>
-2. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 16.11 (Catalyst 9300)*, chapter "Configuring Interface Characteristics", sections "Interface Speed and Duplex Configuration Guidelines" and "Configuring Auto-MDIX on an Interface": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-11/configuration_guide/int_hw/b_1611_int_and_hw_9300_cg/configuring_interface_characteristics.html>
+1. Cisco, *Catalyst 9300 Series Switches Hardware Installation Guide*, chapter "Connector and Cable Specifications", sections "Connector Specifications", "Transceiver Module Network Cables" and "Cable Pinouts": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig/connector-cable-specs.html>
+2. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 16.11 (Catalyst 9300)*, chapter "Configuring Interface Characteristics", sections "Speed and Duplex Configuration Guidelines" and "Default Ethernet Interface Configuration": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-11/configuration_guide/int_hw/b_1611_int_and_hw_9300_cg/configuring_interface_characteristics.html>
 3. Cisco, *Cisco SFP Modules for Gigabit Ethernet Applications Data Sheet*, sections on 1000BASE-SX and 1000BASE-LX/LH and the cabling specifications table: <https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html>
-4. Cisco, *Troubleshoot Fiber Links on Catalyst 9000 Series Switches*, section on `show interfaces transceiver detail`: <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-switch-stack/222738-troubleshoot-fiber-links-on-catalyst-900.html>
-5. Cisco, *Troubleshoot Switch Port and Interface Problems* (Document 12027), sections "Understand Interface Counters" and "Duplex Mismatch": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html>
-6. Cisco, *Recover Errdisable Port State on Cisco IOS Platforms* (Document 69980), section "Common Causes of Errdisable" (late collision, duplex mismatch): <https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html>
+4. Cisco, *Troubleshoot Fiber Links on Catalyst 9000 Series Switches*, section "Transmit/Receive Power": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-switch-stack/222738-troubleshoot-fiber-links-on-catalyst-900.html>
+5. Cisco, *Troubleshoot Switch Port and Interface Problems* (Document 12027), sections "Understand the Specific Port and Interface Counter Output for Cisco IOS", "Speed/Duplex, auto-negotiation, or NIC Issues" and "Ethernet and Fast Ethernet Maximum Transmission Distances": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html>
+6. Cisco, *Recover Errdisable Port State on Cisco IOS Platforms* (Document 69980), section "Causes of Errdisable" (late collision, duplex mismatch): <https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html>
 7. Cisco, *Troubleshooting Serial Line Problems*, table "Serial Lines: show interfaces serial Status Line Conditions": <https://www.cisco.com/c/en/us/support/docs/wan/t1-e1-t3-e3/14149-chapter15.html>
-8. Cisco, *Troubleshoot Catalyst Switches to NIC Compatibility Issues* (Document 17053), section "Auto-Negotiation Valid Configuration Table": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/17053-46.html>
+8. Cisco, *Troubleshoot Catalyst Switches to NIC Compatibility Issues* (Document 17053), section "Autonegotiation Valid Configuration Table": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/17053-46.html>
+9. Cisco, *Specifications for Ethernet 100BaseTX and 10BaseT Cables* (Document 46792), sections "Which Cable Do I Need?", "100BaseTX RJ-45 Connector" and "RJ-45 Crossover (Ethernet) Cable Pinouts": <https://www.cisco.com/c/en/us/support/docs/routers/10000-series-routers/46792-ethbase.html>
+10. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 16.11 (Catalyst 9300)*, chapter "Configuring Auto-MDIX", sections "Auto-MDIX on an Interface" and "Configuring Auto-MDIX on an Interface": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-11/configuration_guide/int_hw/b_1611_int_and_hw_9300_cg/configuring_auto_mdix.html>

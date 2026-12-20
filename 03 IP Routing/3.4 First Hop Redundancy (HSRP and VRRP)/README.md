@@ -45,11 +45,11 @@ flowchart LR
 
 **Preemption** means a router with higher priority takes the active/master role back as soon as it is up. Without preemption in HSRP, the router that became active stays active even after the better router returns.
 
-**Object tracking** lowers the priority when an uplink fails (`standby 1 track ...`), so a router that has lost its Internet link hands over the gateway role.
+**Object tracking** lowers the priority when an uplink fails (`standby 1 track ...`) [4], so a router that has lost its Internet link hands over the gateway role.
 
 ### HSRP states
 
-Initial → Learn → Listen → Speak → Standby → **Active** [4]. Only the Active router forwards traffic for the virtual IP; the Standby is ready; others stay in Listen.
+Initial → Learn → Listen → Speak → Standby → **Active** [1]. Only the Active router forwards traffic for the virtual IP; the Standby is ready; others stay in Listen.
 
 ### Reading the output
 
@@ -111,7 +111,7 @@ Planned in Packet Tracer: two routers with HSRP for one LAN, read `show standby`
 
 ## 🔗 Sources
 
-1. Cisco, *First Hop Redundancy Protocols Configuration Guide, IOS XE 16.11.x*, chapter "Configuring HSRP", sections "HSRP Operation", "HSRP Version 2 Design", "HSRP Preemption", "HSRP Priority and Preemption" and "HSRP Virtual MAC Addresses": <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16-11/fhp-xe-16-11-book/fhp-hsrp.html>
-2. Cisco, *Network Services Configuration Guide, IOS XE 17.x*, chapter \"Configuring VRRP\", sections "VRRP Operation", "VRRP Router Priority and Preemption" and "VRRP Advertisements": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-vrrp-0.html>
+1. Cisco, *First Hop Redundancy Protocols Configuration Guide, IOS XE 16.11.x*, chapter "Configuring HSRP", sections "HSRP Operation", "HSRP Version 2 Design", "HSRP Preemption", "HSRP Priority and Preemption", "HSRP Virtual MAC Addresses and BIA MAC Addresses", "HSRP Messages and States" and "HSRP Timers": <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16-11/fhp-xe-16-11-book/fhp-hsrp.html>
+2. Cisco, *Network Services Configuration Guide, IOS XE 17.x*, chapter "Configuring VRRP", sections "VRRP Operation", "VRRP Router Priority and Preemption" and "VRRP Advertisements": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-vrrp-0.html>
 3. IETF, RFC 5798 *Virtual Router Redundancy Protocol (VRRP) Version 3*, section 7.3 "Virtual Router MAC Address", section 5.1.1.4 (IP protocol 112) and section 6.1 "Parameters per Virtual Router": <https://datatracker.ietf.org/doc/html/rfc5798#section-7.3>
-4. Cisco, *Understand the Hot Standby Router Protocol Features and Functionality* (Document 9234), sections "HSRP States" and "show standby": <https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/9234-hsrpguidetoc.html>
+4. Cisco, *Understand the Hot Standby Router Protocol Features and Functionality* (Document 9234), section "Interface Tracking": <https://www.cisco.com/c/en/us/support/docs/ip/hot-standby-router-protocol-hsrp/9234-hsrpguidetoc.html>

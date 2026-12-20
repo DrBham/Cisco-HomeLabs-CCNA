@@ -35,14 +35,14 @@ flowchart LR
   V --> S
 ```
 
-Cisco's AgenticOps material describes agents that detect anomalies, correlate real-time telemetry, act to resolve issues, and validate the result, with a place where operators **see, approve, audit and control** agent activity [3][4]. (Vendor description of Cisco's product direction.)
+Cisco's AgenticOps material describes agents that detect anomalies, correlate real-time telemetry, act to resolve issues, and validate the result, with every step **auditable and approved by an engineer**, who can review, confirm or revert it [3][4]. (Vendor description of Cisco's product direction.)
 
 ### Roles in network operations
 
 | Task | What an agent can do |
 |---|---|
 | Monitoring | Watch telemetry and logs continuously; spot anomalies earlier than threshold alarms |
-| Troubleshooting | Run the same checks an engineer would (`show` commands, pings, path traces) across many devices and correlate them [5] |
+| Troubleshooting | Suggest possible causes, then test them step by step the way engineers do together [5], for example with `show` commands, pings and path traces |
 | Change management | Draft a configuration change, test it (for example against a digital twin), and apply it after approval |
 | Documentation | Compare the live network with diagrams and records (compare topic 2.3) |
 | Ticket handling | Gather evidence and a first diagnosis before a human picks up the ticket |
@@ -73,4 +73,4 @@ Controls: least-privilege tool access (read-only first), human approval for chan
 2. Cisco Outshift, *What are AI agents?*, sections on planning and reasoning, tools and memory: <https://outshift.cisco.com/blog/ai-ml/what-are-ai-agents>
 3. Cisco, *AgenticOps for Enterprise Networking* (solution page, vendor description): <https://www.cisco.com/site/us/en/solutions/artificial-intelligence/agentic-ops/net-ops/index.html>
 4. Cisco Blogs, *AgenticOps: How Cisco is Rewiring Network Operations for the AI Age* (vendor description): <https://blogs.cisco.com/innovation/network-operations-for-the-ai-age>
-5. Cisco Outshift, *Agentic AI for troubleshooting and change management*: <https://outshift.cisco.com/blog/agentic-ai-for-troubleshooting-and-change-management>
+5. Cisco Outshift, *Agentic AI for troubleshooting and change management*: <https://outshift.cisco.com/blog/ai-ml/agentic-ai-for-troubleshooting-and-change-management>

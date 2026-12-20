@@ -105,6 +105,6 @@ Planned in Packet Tracer: three routers with static and OSPF routes to overlappi
 
 ## 🔗 Sources
 
-1. Cisco, *Configure Route Selection for Routers* (Document 8651), sections "Build the Routing Table", "Administrative Distances", "Prefix Lengths" and "Make Forwarding Decisions": <https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html>
-2. Cisco, *What Is Administrative Distance?* (Document 15986), table "Default Distance Value Table": <https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html>
-3. Cisco, *Configure a Gateway of Last Resort Using IP Commands* (Document 16448), sections "ip route 0.0.0.0 0.0.0.0" and "ip default-network": <https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html>
+1. Cisco, *Configure Route Selection for Routers* (Document 8651), sections "Build the Routing Table", "Adjust the Administrative Distance", "How Metrics Determine the Route Selection Process", "Prefix Lengths" and "Make Forwarding Decisions": <https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html>
+2. Cisco, *Understand Administrative Distance* (Document 15986), section "Default AD Values": <https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html>
+3. Cisco, *Configure a Gateway of Last Resort that Uses IP Commands* (Document 16448), sections "ip route 0.0.0.0 0.0.0.0" and "ip default-network": <https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html>

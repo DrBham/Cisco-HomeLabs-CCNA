@@ -31,7 +31,7 @@ line console 0
 
 - `username ... secret` stores the password as a strong hash; `password` would store it in clear text or weak type 7 encoding.
 - **Privilege levels** run from 0 to 15; 1 is user EXEC, 15 is full control.
-- SSH needs a hostname, a domain name and an RSA key pair. `transport input ssh` refuses Telnet, which sends everything in clear text [1].
+- SSH needs a hostname, a domain name and an RSA key pair. `transport input ssh` refuses Telnet [1]. SSH encrypts the login and the management traffic; Telnet does not [6].
 
 ### AAA
 
@@ -106,8 +106,9 @@ Planned in Packet Tracer: local users with SSH only, then a TACACS+ server (Pack
 
 ## 🔗 Sources
 
-1. Cisco, *Configure Secure Shell on Routers and Switches* (Document 4145), sections "Configure SSH on the Router" and "Restrict SSH Access": <https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html>
+1. Cisco, *Configure SSH on Routers* (Document 4145), sections "Configure SSH on a Cisco Router Using Password Authentication", "Prevent Non-SSH Connections" and "Restrict SSH Access to a Subnet": <https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html>
 2. Cisco, *Security Configuration Guide, IOS XE 17.13.x (Catalyst 9500)*, chapter "Configuring TACACS+", sections "TACACS+ Overview", "TACACS+ Operation", "Method List" and "Configuring TACACS+ Login Authentication": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sec/b_1713_sec_9500_cg/configuring_tacacs_.html>
-3. IETF, RFC 8907 *The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol*, section 3 "Technical Definitions" and section 4 "TACACS+ Packets and Messages": <https://datatracker.ietf.org/doc/html/rfc8907#section-4>
-4. IETF, RFC 2865 *Remote Authentication Dial In User Service (RADIUS)*, section 2 "Operation" and section 3 "Packet Format" (UDP port 1812): <https://datatracker.ietf.org/doc/html/rfc2865#section-3>
+3. IETF, RFC 8907 *The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol*, section 3 "Technical Definitions" and section 4 "TACACS+ Packets and Sessions": <https://datatracker.ietf.org/doc/html/rfc8907#section-4>
+4. IETF, RFC 2865 *Remote Authentication Dial In User Service (RADIUS)*, section 2 "Operation" and section 3 "Packet Format" (UDP port 1812): <https://datatracker.ietf.org/doc/html/rfc2865#section-3>, and RFC 2866 *RADIUS Accounting* (UDP port 1813): <https://datatracker.ietf.org/doc/html/rfc2866>
 5. Cisco PSIRT, *Principles of Secure Operations*, section on centralized authentication (RADIUS encrypts only the password, TACACS+ the whole payload): <https://sec.cloudapps.cisco.com/security/center/resources/principles_secure_operations>
+6. Cisco, *Harden IOS Devices* (Document 13608), section "Use Secure Protocols When Possible": <https://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html>

@@ -43,7 +43,7 @@ Format: `seq: timestamp: %FACILITY-SEVERITY-MNEMONIC: description` [1].
 | 6 | informational | Informational | `%SEC-6-IPACCESSLOGP` ACL log |
 | 7 | debugging | Debug output | `debug` commands |
 
-Mnemonic to remember the order: "**E**very **A**wesome **C**isco **E**ngineer **W**ill **N**eed **I**ce cream **D**aily" [1][2].
+Mnemonic to remember the order: "**E**very **A**wesome **C**isco **E**ngineer **W**ill **N**eed **I**ce cream **D**aily". The names and their order are in RFC 5424 [2].
 
 Setting a level includes **that level and every more serious level** (lower number). `logging trap 4` sends levels 0–4 to the server [1].
 
@@ -52,7 +52,7 @@ Setting a level includes **that level and every more serious level** (lower numb
 Two meanings of "facility":
 
 1. **The Cisco message facility**: the subsystem in the message (`LINK`, `LINEPROTO`, `OSPF`, `SYS`, `SEC`, `DHCPD`...) [1].
-2. **The syslog server facility**: a field in the syslog protocol that tells the server which category the message belongs to. Values 0–23; **local0–local7** (16–23) are for local use. Cisco sends with **local7** by default; change with `logging facility local5` [1][2].
+2. **The syslog server facility**: a field in the syslog protocol that tells the server which category the message belongs to. Values 0–23; **local0–local7** (16–23) are for local use [2]. Cisco sends with **local7** by default [1]; change it with `logging facility local5`.
 
 ### Where messages go
 
@@ -107,5 +107,5 @@ Planned in Packet Tracer: send logs from routers and switches to a syslog server
 
 ## 🔗 Sources
 
-1. Cisco, *System Management Configuration Guide, IOS XE 17.14.x (Catalyst 9300)*, chapter "Configuring System Message Logs", sections "System Message Logging", "System Log Message Format", "Message Severity Levels", "Default System Message Logging Settings" and "Configuring the UNIX System Logging Facility": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/sys_mgmt/b_1714_sys_mgmt_9300_cg/configuring_system_message_logs.html>
+1. Cisco, *System Management Configuration Guide, IOS XE 17.14.x (Catalyst 9300)*, chapter "Configuring System Message Logs", sections "System Message Logging", "System Log Message Format", "Defining the Message Severity Level", "Default System Message Logging Settings" and "Logging Messages to a UNIX Syslog Daemon": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/sys_mgmt/b_1714_sys_mgmt_9300_cg/configuring_system_message_logs.html>
 2. IETF, RFC 5424 *The Syslog Protocol*, section 6.2.1 "PRI" (facility and severity tables): <https://datatracker.ietf.org/doc/html/rfc5424#section-6.2.1>, and RFC 5426 *Transmission of Syslog Messages over UDP*, section 3.3 (UDP port 514): <https://datatracker.ietf.org/doc/html/rfc5426#section-3.3>

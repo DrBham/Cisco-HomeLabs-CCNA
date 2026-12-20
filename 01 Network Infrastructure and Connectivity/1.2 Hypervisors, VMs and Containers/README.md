@@ -63,7 +63,7 @@ Each VM gets one or more **virtual NICs (vNICs)**. The hypervisor connects them 
 
 ### Network functions as VMs and containers
 
-Network services that used to be separate boxes, such as routers, firewalls and wireless controllers, can run as **virtual network functions** in a VM or a container [6]. Examples from this repo's own tools: MikroTik CHR and Cisco IOSv run as VMs in GNS3.
+Network services that used to be separate boxes, such as firewalls, SD-WAN, WAN optimization and load balancing, can run as **virtual network functions (VNFs)** in a VM or a container [6]. The Cisco IOS XRv Router is one example: a full router that runs as a VM [1].
 
 ## 📖 Glossary
 
@@ -79,9 +79,9 @@ Network services that used to be separate boxes, such as routers, firewalls and 
 
 ## 🔗 Sources
 
-1. Cisco, *Cisco IOS XRv Router Installation and Configuration Guide, Release 4.3.2*, chapter "Cisco IOS XRv Router Overview", section on hypervisors: <https://www.cisco.com/en/US/docs/ios_xr_sw/ios_xrv/install_config/b_xrvr_432_chapter_01.pdf>
+1. Cisco, *Cisco IOS XRv Router Installation and Configuration Guide, Release 4.3.2*, chapter "Cisco IOS XRv Router Overview", sections "Benefits of Virtualization Using the Cisco IOS XRv Router" and the definition of "Hypervisor": <https://www.cisco.com/en/US/docs/ios_xr_sw/ios_xrv/install_config/b_xrvr_432_chapter_01.pdf>
 2. Red Hat, *What is a hypervisor?*, sections "Types of hypervisors" (type 1 and type 2): <https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor>
 3. Cisco, *What Is a Virtual Machine (VM) and How It Works*: <https://www.cisco.com/site/us/en/learn/topics/computing/what-is-a-virtual-machine.html>
-4. Docker, *What is a container?*, sections "Explanation" and "Containers versus virtual machines (VMs)": <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/>
-5. Microsoft Learn, *What is Hyper-V Virtual Switch?* (a software Layer 2 switch that connects VMs to virtual and physical networks): <https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v-virtual-switch/hyper-v-virtual-switch>
-6. Cisco, *What Is Virtualization?*, section on network virtualization: <https://www.cisco.com/site/us/en/learn/topics/networking/what-is-virtualization.html>
+4. Docker, *What is a container?*, section "Containers versus virtual machines": <https://docs.docker.com/learn/content/what-is-a-container/>
+5. Microsoft Learn, *What is Hyper-V Virtual Switch?* (a software Layer 2 switch that connects VMs to virtual and physical networks): <https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch>
+6. Cisco, *What Is Virtualization?*, section "Virtual Network Functions (VNFs)": <https://www.cisco.com/site/us/en/learn/topics/networking/what-is-virtualization.html>

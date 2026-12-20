@@ -19,7 +19,7 @@ There are several ways to run a network. The oldest is logging in to each device
 |---|---|---|---|
 | **Device-based** | Engineer logs in to each device (SSH, console) and uses the CLI or a GUI | Full control, no extra systems, works when everything else is down | Slow at scale, inconsistent configs, human error |
 | **Controller-based** | A central controller on premises holds the policy and configures devices through APIs (southbound) | One view of the network, consistent policy, assurance and analytics | Controller must be designed, licensed and kept available |
-| **Cloud-based** | Devices connect out to a vendor cloud dashboard that configures and monitors them | No local servers, easy for many small sites, fast deployment | Depends on Internet access and subscription; some features or CLI access may be unavailable [1][2] |
+| **Cloud-based** | Devices connect out to a vendor cloud dashboard that configures and monitors them | No local servers, easy for many small sites, fast deployment | Needs a subscription [2] and depends on Internet access; features can differ from the on-premises controller [2] |
 | **Automation-based** | Scripts and tools (Ansible, Python) push configuration and collect data | Fast, repeatable, fewer typos | Needs scripting skills; a bad script spreads mistakes quickly |
 | **Infrastructure as code (IaC)** | Desired state is written in files (YAML, Terraform), stored in Git, reviewed, then applied by tools | Version history, peer review, testing, rollback, documentation that is always current | Process and skills change; drift if people still change devices by hand [3] |
 
@@ -56,8 +56,8 @@ flowchart TB
 | Situation | Usual fit |
 |---|---|
 | Small lab or a single device fault | Device-based CLI |
-| Large campus, strict policy, on-premises data requirement | Controller-based (Catalyst Center) [2] |
-| Many small branches, few local engineers | Cloud-based (Meraki) [2] |
+| Large campus, strict policy, on-premises data requirement | Controller-based (Catalyst Center) [1] |
+| Many small branches, few local engineers | Cloud-based (Meraki) [1] |
 | Repeated changes across many devices | Automation (see 5.5) |
 | Mature team wanting review, history and testing | Infrastructure as code |
 
@@ -76,5 +76,5 @@ flowchart TB
 
 1. Cisco Blogs, *Cloud, On-Premises, Hybrid Networks: How to Choose the Right Management Solution*: <https://blogs.cisco.com/networking/cloud-on-premises-hybrid-networks-how-to-choose-the-right-management-solution>
 2. Cisco, *Cloud Monitoring for Catalyst FAQ* (differences between Catalyst Center and Meraki dashboard management): <https://www.cisco.com/c/en/us/products/collateral/networking/wireless/wireless-lan-controllers/nb-06-cloud-mon-catalyst-faq-cte-en.html>
-3. Red Hat, *What is Infrastructure as Code (IaC)?*, sections "Declarative vs. imperative approaches" and "Benefits of IaC": <https://www.redhat.com/en/topics/automation/what-is-infrastructure-as-code-iac>
+3. Red Hat, *What is Infrastructure as Code (IaC)?*, sections on the two approaches (declarative and imperative), IaC benefits and IaC best practices: <https://www.redhat.com/en/topics/automation/what-is-infrastructure-as-code-iac>
 4. Cisco, *Network as Code* documentation, "Data Models" for IOS XE (example of network configuration written as data): <https://netascode.cisco.com/docs/data_models/iosxe/device/static_route/>

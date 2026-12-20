@@ -56,7 +56,7 @@ interface GigabitEthernet1/0/5
 
 | AP type | Switch port | Why |
 |---|---|---|
-| Controller-based, **local mode** | Access port in the AP management VLAN | All client traffic is tunnelled to the wireless controller (WLC) inside CAPWAP, so the switch sees only one VLAN |
+| Controller-based, **local mode** | Access port in the AP management VLAN [3] | All client traffic is tunnelled to the wireless controller (WLC) inside CAPWAP, so the switch sees only one VLAN |
 | Controller-based, **FlexConnect** with local switching | Trunk; native VLAN = AP management VLAN, allowed VLANs = client VLANs | Client traffic leaves the AP directly onto the local VLANs [3] |
 | Standalone (autonomous) | Trunk | The AP itself maps each SSID to a VLAN |
 
@@ -113,6 +113,6 @@ Planned in Packet Tracer: one access switch with a PC, a printer, an IP phone wi
 ## 🔗 Sources
 
 1. Cisco, *VLAN Configuration Guide, IOS XE 17.13.x (Catalyst 9300)*, chapter "Configuring Voice VLANs", sections "Information About Voice VLAN", "Cisco IP Phone Voice Traffic" and "Configuring Cisco IP Phone Voice Traffic": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/vlan/b_1713_vlan_9300_cg/configuring_voice_vlans.html>
-2. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 17.3.x (Catalyst 9300)*, chapter "Configuring Power over Ethernet", sections "Information About PoE", "Power Management Modes" and "Configuring a Power Management Mode on a PoE Port": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/int_hw/b_173_int_and_hw_9300_cg/configuring_poe.html>
-3. Cisco, *Cisco Catalyst 9800 FlexConnect Branch Deployment Guide*, sections on switch port configuration for FlexConnect APs (trunk, native VLAN, PortFast trunk): <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/cat-9800-flexconnect-branch-deployment-guide-og.html>
-4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring EtherChannels", section "LACP Modes": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_etherchannels.html>
+2. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 17.3.x (Catalyst 9300)*, chapter "Configuring Power over Ethernet", sections "Information About Power over Ethernet", "Power Management Modes" and "Configuring a Power Management Mode on a PoE Port": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/int_hw/b_173_int_and_hw_9300_cg/configuring_poe.html>
+3. Cisco, *Cisco Catalyst 9800 Series Configuration Best Practices*, sections "Use PortFast on AP switch ports", "Prune VLANs for FlexConnect mode AP switch ports" and the FlexConnect native VLAN example: <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html>
+4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring EtherChannels", section "Link Aggregation Control Protocol Modes": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_etherchannels.html>

@@ -26,11 +26,11 @@ A VPN (virtual private network) builds a private, encrypted path across a public
 
 | Protocol | Role | Details |
 |---|---|---|
-| **IKE** (Internet Key Exchange) | Negotiates algorithms, authenticates the peers, creates keys | UDP 500; UDP 4500 when NAT is in the path (NAT traversal). IKEv2 is current [1][2] |
+| **IKE** (Internet Key Exchange) | Negotiates algorithms, authenticates the peers, creates keys | UDP 500; UDP 4500 when NAT is in the path (NAT traversal). IKEv2 is current [1] |
 | **ESP** (Encapsulating Security Payload) | Protects the data | IP protocol 50. Encryption **and** integrity, anti-replay [3] |
-| **AH** (Authentication Header) | Protects the data | IP protocol 51. Integrity only, **no encryption**; breaks through NAT. Rarely used [2] |
+| **AH** (Authentication Header) | Protects the data | IP protocol 51. Integrity only, **no encryption** [2][6]. It does not work through NAT, because it protects the outer IP addresses [7]. Rarely used |
 
-IKE runs in two steps: first an IKE security association (SA) protects the negotiation itself, then **child SAs** (IPsec SAs) are created for the data, one in each direction [1][2].
+IKE runs in two steps: first an IKE security association (SA) protects the negotiation itself, then **child SAs** (IPsec SAs) are created for the data [1]. Each SA covers one direction, so two-way traffic needs a pair [4].
 
 ### Tunnel mode vs transport mode
 
@@ -38,7 +38,7 @@ IKE runs in two steps: first an IKE security association (SA) protects the negot
 |---|---|---|
 | What is protected | The **whole original IP packet** | Only the **payload** of the original packet |
 | New IP header | Yes: the VPN gateways' addresses | No: the original header stays |
-| Typical use | **Site-to-site and remote access VPNs** (gateway to gateway, client to gateway) | Host to host, or protecting a GRE tunnel between two routers [2][4] |
+| Typical use | **Site-to-site and remote access VPNs** (gateway to gateway, client to gateway) | Host to host, or protecting a GRE tunnel between two routers [4] |
 
 ```text
 Original:        [IP hdr A→B][TCP][Data]
@@ -87,7 +87,9 @@ Optional in Packet Tracer: a site-to-site IPsec tunnel between two routers, veri
 ## 🔗 Sources
 
 1. IETF, RFC 7296 *Internet Key Exchange Protocol Version 2 (IKEv2)*, section 1 "Introduction" and section 1.1.1 "Security Gateway to Security Gateway in Tunnel Mode": <https://datatracker.ietf.org/doc/html/rfc7296#section-1.1.1>
-2. Cisco, *Introduction to Cisco IPsec Technology* (VPN Solutions Center guide), sections "IPsec", "Encapsulating Security Payload", "Authentication Header", "Tunnel Mode and Transport Mode" and "Internet Key Exchange": <https://www.cisco.com/c/en/us/td/docs/net_mgmt/vpn_solutions_center/2-0/ip_security/provisioning/guide/IPsecPG1.html>
+2. Cisco, *Introduction to Cisco IPsec Technology* (VPN Solutions Center guide), sections "Transport Mode and Tunnel Mode", "The Encapsulating Security Payload (ESP)", "The Authentication Header (AH)" and "Internet Key Exchange Security (IKE) Protocol": <https://www.cisco.com/c/en/us/td/docs/net_mgmt/vpn_solutions_center/2-0/ip_security/provisioning/guide/IPsecPG1.html>
 3. IETF, RFC 4303 *IP Encapsulating Security Payload (ESP)*, section 1 "Introduction" and section 2 "Encapsulating Security Payload Packet Format": <https://datatracker.ietf.org/doc/html/rfc4303#section-2>
 4. IETF, RFC 4301 *Security Architecture for the Internet Protocol*, section 4.1 "Definition and Scope" (transport and tunnel mode): <https://datatracker.ietf.org/doc/html/rfc4301#section-4.1>
 5. Cisco, *Secure Firewall Management Center Device Configuration Guide 7.6*, chapter "Remote Access VPN", sections "Remote Access VPN Overview" and "Remote Access VPN Features" (Secure Client, SSL/TLS, IPsec-IKEv2): <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/secure-connections-remote-access.html>
+6. IETF, RFC 4302 *IP Authentication Header*, section 2 "Authentication Header Format" (IP protocol 51, no encryption): <https://datatracker.ietf.org/doc/html/rfc4302#section-2>
+7. IETF, RFC 3948 *UDP Encapsulation of IPsec ESP Packets*, section 1 "Introduction" (AH is incompatible with NAT): <https://datatracker.ietf.org/doc/html/rfc3948#section-1>

@@ -19,12 +19,12 @@ Ansible is a tool that runs the same task on many devices at once from one compu
 |---|---|
 | **Control node** | The Linux/macOS machine (or WSL) where Ansible is installed and run |
 | **Managed nodes** | The routers and switches it manages |
-| **Agentless** | Nothing is installed on managed nodes; network devices are reached over SSH (or an API) [1] |
+| **Agentless** | Nothing is installed on managed nodes [1]. Network devices are reached over SSH [5] or an API |
 | **Inventory** | File listing devices and groups, plus variables such as OS type and username [2] |
 | **Playbook** | YAML file with one or more **plays**, each with **tasks** [3] |
 | **Module** | The unit of work a task calls, e.g. `cisco.ios.ios_command` [4] |
 | **Collection** | A package of modules and plugins, e.g. `cisco.ios`, `ansible.netcommon` |
-| **Connection plugin** | How Ansible reaches the device: `ansible.netcommon.network_cli` for CLI over SSH [1][5] |
+| **Connection plugin** | How Ansible reaches the device: `ansible.netcommon.network_cli` for CLI over SSH [5] |
 
 ### Inventory
 
@@ -123,7 +123,7 @@ Planned in GNS3: an Ubuntu VM with Ansible and two or three Cisco IOS routers; r
 
 ## 🔗 Sources
 
-1. Ansible Community Documentation, *Network Automation: Basic Concepts* (control node, managed nodes, agentless, network connection plugins): <https://docs.ansible.com/projects/ansible/latest/network/getting_started/basic_concepts.html>
+1. Ansible Community Documentation, *Network Automation: Basic Concepts* (control node, managed nodes without Ansible installed, inventory, playbooks, modules): <https://docs.ansible.com/projects/ansible/latest/network/getting_started/basic_concepts.html>
 2. Ansible Community Documentation, *Build Your Inventory* (groups, `ansible_network_os`, `ansible_connection`, protecting passwords with ansible-vault): <https://docs.ansible.com/projects/ansible/latest/network/getting_started/first_inventory.html>
 3. Ansible Community Documentation, *Run Your First Command and Playbook*: <https://docs.ansible.com/projects/ansible/latest/network/getting_started/first_playbook.html>
 4. Ansible Community Documentation, *cisco.ios.ios_command module* (parameters `commands`, `wait_for`, return values `stdout`, `stdout_lines`, notes on configuration mode): <https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_command_module.html>

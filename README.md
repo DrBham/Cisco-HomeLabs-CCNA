@@ -104,8 +104,8 @@ All 29 topics of the [CCNA v2.0 exam topics](https://learningcontent.cisco.com/d
 | When | Milestone |
 |---|---|
 | 2026-05-20 | Cisco announced CCNA v2.0 (first exam day 2027-02-03) |
-| 2026-12-17 | Started this repository: baseline theory with checked sources for all 29 topics |
-| 2026-12 | Started topic-by-topic study: own notes, labs and quizzes |
+| 2026-12-17 | Started this repository: baseline theory for all 29 topics, written from the linked sources |
+| 2026-12-20 | Checked the theory against its cited sources and fixed claims and links they did not support |
 | 2027-02-03 | First day the CCNA v2.0 exam can be taken |
 | Pending | Exam result |
 

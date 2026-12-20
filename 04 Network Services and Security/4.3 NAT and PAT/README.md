@@ -118,6 +118,6 @@ Planned in Packet Tracer: a small office with PAT to a simulated ISP, plus a sta
 
 ## 🔗 Sources
 
-1. Cisco, *IP Addressing Configuration Guide, IOS XE 17.x*, chapter "Configuring NAT for IP Address Conservation", sections "Benefits of Configuring NAT", "NAT Inside and Outside Addresses", "Types of NAT", "Using NAT to Overload (PAT)" and "Configuring Static Translation of Inside Source Addresses": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html>
-2. Cisco, *NAT Order of Operation* (Document 6209), order in which NAT and routing are applied inside to outside and outside to inside: <https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html>
+1. Cisco, *IP Addressing Configuration Guide, IOS XE 17.x*, chapter "Configuring NAT for IP Address Conservation", sections "Benefits of Configuring NAT for IP Address Conservation", "NAT Inside and Outside Addresses", "Types of NAT", "Overloading of Inside Global Addresses" and "Configuring Static Translation of Inside Source Addresses": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html>
+2. Cisco, *Understand the NAT Order of Operation* (Document 6209), section "NAT Overview", order in which NAT and routing are applied inside to outside and outside to inside: <https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/6209-5.html>
 3. IETF, RFC 3022 *Traditional IP Network Address Translator (Traditional NAT)*, section 2 "Overview of Traditional NAT" (basic NAT and NAPT): <https://datatracker.ietf.org/doc/html/rfc3022#section-2>

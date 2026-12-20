@@ -61,7 +61,7 @@ Reading `show cdp neighbors`: **Local Intrfce** is your port, **Port ID** is the
 
 ### Security
 
-The information is sent in clear text to anyone plugged into the port, so it helps an attacker map the network. Common practice is to turn CDP/LLDP off on ports facing users, the Internet or untrusted networks and keep them on links between network devices and to IP phones [1].
+An attacker plugged into a port can use CDP and LLDP for reconnaissance and to map the network. Cisco's hardening guide says to turn both off on every interface that connects to an untrusted network [4]. Keep them on links between your own network devices and on ports with IP phones.
 
 ## 🧪 Lab
 
@@ -78,6 +78,7 @@ Planned in Packet Tracer: a topology with a deliberately wrong diagram; find and
 
 ## 🔗 Sources
 
-1. Cisco, *Network Management Configuration Guide, IOS XE Everest 16.6.x (Catalyst 9300)*, chapter "Configuring the Cisco Discovery Protocol", sections "Cisco Discovery Protocol Overview", "Default Cisco Discovery Protocol Configuration" and "Monitoring Cisco Discovery Protocol": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-6/configuration_guide/nmgmt/b_166_nmgmt_9300_cg/b_166_nmgmt_9300_cg_chapter_01.html>
+1. Cisco, *Network Management Configuration Guide, IOS XE Everest 16.6.x (Catalyst 9300)*, chapter "Configuring the Cisco Discovery Protocol", sections "Cisco Discovery Protocol Overview", "Default Cisco Discovery Protocol Configuration" and "Monitoring and Maintaining Cisco Discovery Protocol": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-6/configuration_guide/nmgmt/b_166_nmgmt_9300_cg/b_166_nmgmt_9300_cg_chapter_01.html>
 2. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring LLDP, LLDP-MED, and Wired Location Service", sections "LLDP", "LLDP-MED", "Default LLDP Configuration" and "Monitoring and Maintaining LLDP": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/int_hw/b_1716_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html>
-3. IEEE, *802.1AB Station and Media Access Control Connectivity Discovery* (the LLDP standard), standard page: <https://standards.ieee.org/ieee/802.1AB/6047/>
+3. IEEE, *802.1AB Station and Media Access Control Connectivity Discovery* (the LLDP standard, 802.1AB-2026 edition), standard page: <https://standards.ieee.org/ieee/802.1AB/11787>
+4. Cisco, *Harden IOS Devices* (Document 13608), section "Disable Unused Services" (CDP and LLDP): <https://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html>

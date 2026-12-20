@@ -38,7 +38,7 @@ The default AD of a static route is **1** [1].
 | Exit interface only | `ip route 10.2.0.0 255.255.0.0 Serial0/1/0` | Fine on point-to-point links. On Ethernet the router must ARP for every destination, so avoid it [3] |
 | Fully specified | `ip route 10.2.0.0 255.255.0.0 Gi0/0/1 10.0.12.2` | Interface and next hop: no recursion, no proxy ARP. Recommended on multi-access links [3] |
 
-For IPv6, a **link-local** next hop must be fully specified with the exit interface, because the same `fe80::` address can exist on every link: `ipv6 route 2001:db8:2::/64 Gi0/0/1 fe80::2` [2].
+For IPv6, a **link-local** next hop must be fully specified with the exit interface, because the same `fe80::` address can exist on every link: `ipv6 route 2001:db8:2::/64 Gi0/0/1 fe80::2` [4].
 
 A static route is installed only while its exit interface is up, or its next hop is reachable through another route [1].
 
@@ -106,6 +106,7 @@ Planned in Packet Tracer: three routers with network, host and default routes in
 
 ## 🔗 Sources
 
-1. Cisco, *IP Routing Configuration Guide, IOS XE 17.x*, chapter "Basic IP Routing", sections "Static Routes", "Default Routes" and "Floating Static Routes": <https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-iprouting.html>
+1. Cisco, *IP Routing Configuration Guide, IOS XE 17.x*, chapter "Basic IP Routing", sections "Static Routes" (default distance, and static routes with a higher distance as backup) and "Default Routes": <https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-iprouting.html>
 2. Cisco, *IP Routing Configuration Guide, IOS XE 17.x*, chapter "IPv6 Routing: Static Routing", sections "Directly Attached Static Routes", "Recursive Static Routes", "Fully Specified Static Routes" and "Floating Static Routes": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-static-xe.html>
-3. Cisco, *Configure a Next Hop IP Address for Static Routes* (Document 118263), sections "Static Route to an Interface Without a Next Hop IP Address" and "Recommended Configuration": <https://www.cisco.com/c/en/us/support/docs/dial-access/floating-static-route/118263-technote-nexthop-00.html>
+3. Cisco, *Configure a Next Hop IP Address for Static Routes* (Document 118263), sections "Static Route to Interface without Next Hop IP Address" and "Floating Static Route Example": <https://www.cisco.com/c/en/us/support/docs/dial-access/floating-static-route/118263-technote-nexthop-00.html>
+4. Cisco, *IOS IPv6 Command Reference*, command "ipv6 route" (a link-local next hop needs an interface type and number): <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html>

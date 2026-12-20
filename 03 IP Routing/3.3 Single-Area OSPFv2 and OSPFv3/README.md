@@ -34,7 +34,7 @@ Every OSPF router needs a unique 32-bit **router ID (RID)**, written like an IPv
 2. Otherwise the highest IP address on an up **loopback** interface.
 3. Otherwise the highest IP address on an up physical interface.
 
-The RID is chosen when the process starts; a change takes effect only after `clear ip ospf process`. OSPFv3 on a router with no IPv4 address at all needs `router-id` set by hand. Duplicate RIDs break adjacencies [4].
+The RID is chosen when the process starts and normally stays until the process restarts (`clear ip ospf process`) or the router reloads [8]. From IOS XE 17.13.1a a changed RID takes effect immediately and resets the adjacencies [3]. OSPFv3 on a router with no IPv4 address at all needs `router-id` set by hand. Two neighbours with the same RID can get stuck in EXSTART/EXCHANGE [5].
 
 ### 3.3.a Neighbour adjacencies
 
@@ -42,7 +42,7 @@ Two routers become neighbours only if these match in their Hello packets [1][4]:
 
 - Area ID
 - Subnet and mask (OSPFv2 on broadcast/point-to-point links)
-- Hello and dead intervals (default 10 s / 40 s on broadcast and point-to-point)
+- Hello and dead intervals (default 10 s / 40 s on broadcast and point-to-point [10])
 - Stub area flag
 - Authentication (outside this exam topic)
 - Plus: unique router IDs, and the interface must not be passive
@@ -55,7 +55,7 @@ Neighbour states [1]:
 |---|---|
 | Down | No Hello heard |
 | Init | Hello received, but it does not list my router ID yet |
-| 2-Way | Each sees the other in its Hello. **Final state between two DROTHERs** on a broadcast link [5] |
+| 2-Way | Each sees the other in its Hello. **Final state between two DROTHERs** on a broadcast link [9] |
 | ExStart | Deciding who leads the database exchange (needs matching MTU) |
 | Exchange | Sending DBD summaries of the LSDB |
 | Loading | Requesting the LSAs that are missing |
@@ -75,7 +75,7 @@ On an Ethernet link that joins only two routers, `ip ospf network point-to-point
 
 **DR/BDR election on broadcast networks.** To avoid every router forming a full adjacency with every other, one **designated router (DR)** and one **backup (BDR)** are elected; the others (**DROTHERs**) go Full only with the DR and BDR [1][3]:
 
-1. Highest interface **priority** wins (`ip ospf priority`, 0–255, default **1**). Priority **0** means never DR or BDR.
+1. Highest interface **priority** wins (`ip ospf priority`, 0–255, default **1** [10]). Priority **0** means never DR or BDR.
 2. Tie: highest **router ID**.
 3. The election is **not preemptive**: a better router joining later does not take over until the DR and BDR fail or the process is reset.
 
@@ -145,7 +145,10 @@ Planned in Packet Tracer: four routers in area 0 with one Ethernet broadcast seg
 1. IETF, RFC 2328 *OSPF Version 2*, section 9.4 "Electing the Designated Router", section 10.1 "Neighbor states", section 10.5 "Receiving Hello Packets": <https://datatracker.ietf.org/doc/html/rfc2328#section-10.1>
 2. IETF, RFC 5340 *OSPF for IPv6*, section 2 "Differences from OSPF for IPv4": <https://datatracker.ietf.org/doc/html/rfc5340#section-2>
 3. Cisco, *IP Routing Configuration Guide, IOS XE 17.x*, chapter "Configuring OSPF", sections "Forcing the Router ID Choice with a Loopback Interface", "Configuring OSPF Interface Parameters" (priority, cost, timers) and "Configuring OSPF over Different Physical Networks": <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html>
-4. Cisco, *Nexus 7000 OSPF Adjacency Issues Troubleshoot*, sections "OSPF Stuck in INIT" and "Duplicate Router ID": <https://www.cisco.com/c/en/us/support/docs/switches/nexus-7000-series-switches/116422-technote-ospf-00.html>
-5. Cisco, *Troubleshoot OSPF Neighbors Stuck in Exstart/Exchange State* (Document 13684), section "Neighbors Stuck in Exstart/Exchange State Due to MTU Mismatch": <https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13684-12.html>
+4. Cisco, *Nexus 7000 OSPF Adjacency Issues Troubleshoot*, section "OSPF Neighbor Stuck in the Initialization (INIT) State": <https://www.cisco.com/c/en/us/support/docs/switches/nexus-7000-series-switches/116422-technote-ospf-00.html>
+5. Cisco, *Troubleshoot OSPF Neighbors Stuck in Exstart/Exchange State* (Document 13684), section "Neighbors Stuck in Exstart/Exchange State" (MTU mismatch, same router ID): <https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13684-12.html>
 6. Cisco, *Programmable Fabric with VXLAN BGP EVPN Configuration Guide*, chapter "IP Fabric Underlay", section "OSPF Underlay IP Network" (point-to-point network type avoids the DR/BDR election): <https://www.cisco.com/c/en/us/td/docs/switches/datacenter/pf/configuration/guide/b-pf-configuration/IP-Fabric-Underlay-Options.html>
 7. Cisco, *IP Routing Configuration Guide, IOS XE 17.x*, chapter "OSPFv3 Address Families", sections "Enabling OSPFv3 on an Interface" and configuration examples: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-add-fam-xe.html>
+8. Cisco, *Troubleshooting Duplicate Router IDs with OSPF* (Document 23862), section "Router ID": <https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/23862-duplicate-router-id-ospf.html>
+9. Cisco, *Understand OSPF Neighbor States* (Document 13685), section "2-Way": <https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13685-13.html>
+10. Cisco, *IP Routing Configuration Guide, IOS XE 17.14.x (Catalyst 9300)*, chapter "Configuring OSPF", section "Default OSPF Configuration" (priority 1, hello 10 s, dead 4 × hello): <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/rtng/b_1714_rtng_9300_cg/configuring_ospf.html>

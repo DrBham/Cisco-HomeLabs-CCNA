@@ -27,7 +27,7 @@ Without STP, a loop between switches causes [1]:
 |---|---|---|---|
 | STP | IEEE 802.1D | One for all VLANs | 30–50 s |
 | PVST+ | Cisco | One per VLAN | 30–50 s |
-| RSTP | IEEE 802.1w | One for all VLANs | About 1–2 s on point-to-point links [3] |
+| RSTP | IEEE 802.1w | One for all VLANs | A few seconds or less on point-to-point links [3] |
 | **Rapid PVST+** | Cisco (RSTP per VLAN) | One per VLAN | Fast. **Default mode on Catalyst 9000** [2] |
 | MST | IEEE 802.1s | Several VLANs mapped to each instance | Fast |
 
@@ -96,7 +96,7 @@ spanning-tree portfast default
 spanning-tree portfast trunk
 ```
 
-If an edge port receives a BPDU, it loses its edge status and becomes a normal STP port [4].
+If an edge port receives a BPDU, it loses its edge status and becomes a normal STP port [3].
 
 ### 2.5.d Root guard, loop guard, BPDU guard
 
@@ -136,6 +136,6 @@ Planned in Packet Tracer: three switches in a triangle; predict the root, root p
 ## 🔗 Sources
 
 1. Cisco, *Software Configuration Guide, IOS 15.2(2)E (Catalyst 2960, 2960-S, 2960-SF, 2960-Plus)*, chapter "Configuring Spanning Tree Protocol", sections "Spanning Tree Protocol" (loops), "Default Spanning-Tree Configuration" (port costs, timers) and "Configuring Path Cost": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_stp_2960_2960s_cg.html>
-2. Cisco, *Layer 2 Configuration Guide, IOS XE 17.17.x (Catalyst 9300)*, chapter "Configuring Spanning Tree Protocol", sections "Spanning-Tree Topology and BPDUs", "Bridge ID, Device Priority, and Extended System ID", "Spanning-Tree Modes and Protocols" and "Configuring the Root Device": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9300_cg/configuring_spanning_tree_protocol.html>
+2. Cisco, *Layer 2 Configuration Guide, IOS XE 17.17.x (Catalyst 9300)*, chapter "Configuring Spanning Tree Protocol", sections "Spanning-Tree Topology and Bridge Protocol Data Units", "Bridge ID, Device Priority, and Extended System ID", "Spanning-Tree Modes and Protocols" and "Configuring the Root Device": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9300_cg/configuring_spanning_tree_protocol.html>
 3. Cisco, *Understand Rapid Spanning Tree Protocol (802.1w)* (Document 24062), sections "Port States", "Port Roles", "Rapid Transition to Forwarding State" and "Edge Ports": <https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html>
-4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring Optional Spanning-Tree Features", sections "PortFast", "BPDU Guard", "Root Guard" and "Loop Guard": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_optional_spanning_tree_features.html>
+4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring Optional Spanning-Tree Features", sections "PortFast", "Bridge Protocol Data Unit Guard", "Root Guard" and "Loop Guard": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_optional_spanning_tree_features.html>

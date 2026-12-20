@@ -32,7 +32,7 @@ interface GigabitEthernet1/0/24
 
 ### 2.1.b 802.1Q trunks
 
-A **VLAN** (virtual LAN) is a separate broadcast domain inside a switch. An **access port** belongs to one VLAN. A **trunk port** carries many VLANs: each frame gets a 4-byte **802.1Q tag** holding a 12-bit VLAN ID (1–4094) [2].
+A **VLAN** (virtual LAN) is a separate broadcast domain inside a switch. An **access port** belongs to one VLAN. A **trunk port** carries many VLANs: each frame gets a 4-byte **802.1Q tag** holding a 12-bit VLAN ID [6]. VLANs 1–4094 are usable.
 
 | Setting | Meaning |
 |---|---|
@@ -98,7 +98,7 @@ interface range GigabitEthernet1/0/3 - 4
  channel-group 2 mode active
 ```
 
-Verify with `show etherchannel summary` (flags `SU` = Layer 2 in use, `RU` = Layer 3 in use, `P` = member bundled, `s`/`I` = suspended or stand-alone) and `show lacp neighbor` [5].
+Verify with `show etherchannel summary` (flags `SU` = Layer 2 in use, `RU` = Layer 3 in use, `P` = member bundled, `s`/`I` = suspended or stand-alone) [7] and `show lacp neighbor` [5].
 
 ### 2.1.d Switch virtual interface (SVI)
 
@@ -135,8 +135,10 @@ Planned in Packet Tracer: two access switches with trunks and an LACP EtherChann
 
 ## 🔗 Sources
 
-1. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 16.11 (Catalyst 9300)*, chapter "Configuring Interface Characteristics", sections "Switch Virtual Interfaces", "Routed Ports" and "SVI Autostate Exclude": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-11/configuration_guide/int_hw/b_1611_int_and_hw_9300_cg/configuring_interface_characteristics.html>
-2. Cisco, *VLAN Configuration Guide, IOS XE 17.13.x (Catalyst 9300)*, chapter "Configuring VLAN Trunks", sections "Trunking Overview", "Layer 2 Interface Modes", "Allowed VLANs on a Trunk" and "802.1Q Configuration Considerations": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/vlan/b_1713_vlan_9300_cg/configuring_vlan_trunks.html>
+1. Cisco, *Interface and Hardware Components Configuration Guide, IOS XE 16.11 (Catalyst 9300)*, chapter "Configuring Interface Characteristics", sections "Switch Virtual Interfaces", "Routed Ports" and "Configuring SVI Autostate Exclude": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/16-11/configuration_guide/int_hw/b_1611_int_and_hw_9300_cg/configuring_interface_characteristics.html>
+2. Cisco, *VLAN Configuration Guide, IOS XE 17.13.x (Catalyst 9300)*, chapter "Configuring VLAN Trunks", sections "Trunking Overview", "Layer 2 Interface Modes", "Allowed VLANs on a Trunk", "Restrictions for VLAN Trunks" and "Configuring the Native VLAN for Untagged Traffic": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/vlan/b_1713_vlan_9300_cg/configuring_vlan_trunks.html>
 3. Cisco, *Configure Inter VLAN Routing with the Use of an External Router* (router-on-a-stick: trunk to the router, one subinterface per VLAN, native VLAN): <https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html>
-4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring EtherChannels", sections "LACP Modes", "EtherChannel Configuration Guidelines", "Configuring Layer 2 EtherChannels" and "Configuring Layer 3 EtherChannels": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_etherchannels.html>
-5. Cisco, *Troubleshoot EtherChannels on Catalyst 9000 Switches*, sections on `show etherchannel summary` and LACP verification: <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/220367-troubleshoot-etherchannels-on-catalyst-9.html>
+4. Cisco, *Layer 2 Configuration Guide, IOS XE 17.16.x (Catalyst 9300)*, chapter "Configuring EtherChannels", sections "Link Aggregation Control Protocol Modes", "EtherChannel Configuration Guidelines", "Configuring Layer 2 EtherChannels" and "Configuring Layer 3 EtherChannels": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-16/configuration_guide/lyr2/b_1716_lyr2_9300_cg/configuring_etherchannels.html>
+5. Cisco, *Troubleshoot EtherChannels on Catalyst 9000 Switches*, sections "LACP Flags" and "Verify LACP Operation": <https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/220367-troubleshoot-etherchannels-on-catalyst-9.html>
+6. Cisco, *Inter-Switch Link and IEEE 802.1Q Frame Format* (Document 17056), sections "IEEE 802.1Q Frame" and "VID—VLAN Identifier": <https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html>
+7. Cisco, *Command Reference, IOS XE 17.13.x (Catalyst 9200)*, chapter "Layer 2/3 Commands", command "show etherchannel" (flag legend of the summary output): <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-13/command_reference/b_1713_9200_cr/layer_2_3_commands.html>

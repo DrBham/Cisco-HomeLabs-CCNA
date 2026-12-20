@@ -42,7 +42,7 @@ Example: split `192.168.5.0/24` into subnets of at least 25 hosts.
 
 The Cisco subnetting guide works the same kind of example and explains how borrowing host bits creates subnets [1].
 
-**VLSM** (variable-length subnet masking) uses different masks for different subnets, so a 2-host router link gets a /30 while a 100-user LAN gets a /25. Assign the largest subnets first so the blocks do not overlap [1].
+**VLSM** (variable-length subnet masking) uses different masks for different subnets, so a 2-host router link gets a /30 while a 100-user LAN gets a /25. Assign the largest subnets first [1], which keeps the blocks aligned and stops them overlapping.
 
 ### Public and private addresses
 
@@ -73,7 +73,7 @@ interface GigabitEthernet0/0/0
  no shutdown
 ```
 
-IOS refuses an address that overlaps a subnet already configured on another interface, and refuses a network or broadcast address as the interface address [6].
+The network and broadcast addresses of a subnet are reserved, so neither can be an interface address [6]. Subnets on different interfaces must not overlap either; the lab will show how IOS reacts when they do.
 
 ### Troubleshooting checklist
 

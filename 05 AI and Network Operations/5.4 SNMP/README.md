@@ -40,7 +40,7 @@ Agents listen on **UDP 161**; managers receive traps and informs on **UDP 162** 
 |---|---|---|
 | SNMPv1 | Community string in clear text | Obsolete; no informs, no GetBulk [1] |
 | SNMPv2c | Community string in clear text | Adds GetBulk and informs; still common |
-| **SNMPv3** | Users with authentication (SHA) and encryption (AES) | Use this: `noAuthNoPriv`, `authNoPriv`, **`authPriv`** security levels [3] |
+| **SNMPv3** | Users with authentication (SHA) and encryption (AES) | Use this: `noAuthNoPriv`, `authNoPriv`, **`authPriv`** security levels [1][3] |
 
 A **community string** is a shared password: read-only (`RO`) or read-write (`RW`). In v1/v2c it travels in clear text, so anyone capturing traffic can read it.
 
@@ -85,6 +85,6 @@ Planned in Packet Tracer: configure SNMPv2c on a router and read values with the
 
 ## 🔗 Sources
 
-1. Cisco, *Network Management Configuration Guide, IOS XE 17.3.x (Catalyst 9300)*, chapter "Configuring Simple Network Management Protocol", sections "SNMP Overview", "SNMP Manager Functions", "SNMP Agent Functions", "SNMP Notifications" (traps vs informs) and "Configuring SNMP Notifications": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/nmgmt/b_173_nmgmt_9300_cg/configuring_simple_network_management_protocol.html>
-2. IETF, RFC 3417 *Transport Mappings for SNMP*, section 3.1 "Serialization" and section 3 "SNMP over UDP over IPv4" (ports 161 and 162): <https://datatracker.ietf.org/doc/html/rfc3417#section-3>
-3. IETF, RFC 3414 *User-based Security Model (USM) for SNMPv3*, section 1.4 "Security Levels" / section 3 "Elements of Procedure": <https://datatracker.ietf.org/doc/html/rfc3414#section-1.4>
+1. Cisco, *Network Management Configuration Guide, IOS XE 17.3.x (Catalyst 9300)*, chapter "Configuring Simple Network Management Protocol", sections "SNMP Overview", "SNMP Manager Functions", "SNMP Agent Functions", "SNMP Notifications" (traps vs informs) and the table "SNMP Security Models and Levels": <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/nmgmt/b_173_nmgmt_9300_cg/configuring_simple_network_management_protocol.html>
+2. IETF, RFC 3417 *Transport Mappings for SNMP*, section 3.2 "Well-known Values" (ports 161 and 162): <https://datatracker.ietf.org/doc/html/rfc3417#section-3.2>
+3. IETF, RFC 3414 *User-based Security Model (USM) for SNMPv3*, section 1.3 "Security Services" (integrity, authentication, encryption): <https://datatracker.ietf.org/doc/html/rfc3414#section-1.3>
